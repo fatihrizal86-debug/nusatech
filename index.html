@@ -1,0 +1,1010 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NUSA — Nusantara Technology Integration | Industrial IoT &amp; Monitoring</title>
+  <meta name="description" content="Nusantara Technology Integration is an Indonesia-rooted technology company focused on IoT, monitoring, and practical digitalization.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#05121F',
+              900: '#081B2E',
+              800: '#102A44',
+              700: '#1B3A57',
+              600: '#335370',
+            },
+            tealbrand: {
+              DEFAULT: '#008B9F',
+              dark: '#006E7E',
+              light: '#00A8C0',
+              soft: 'rgba(0, 139, 159, 0.10)',
+            },
+            accent: {
+              DEFAULT: '#F47B20',
+              hover: '#DC6710',
+              soft: 'rgba(244, 123, 32, 0.12)',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-primary: #F8FAFC;
+      --grid-line: rgba(0, 139, 159, 0.09);
+      --accent-teal: #008B9F;
+      --accent-orange: #F47B20;
+    }
+
+    body {
+      background-color: #F8FAFC;
+      color: #081B2E;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-image:
+        linear-gradient(to right, rgba(0, 139, 159, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 139, 159, 0.08) 1px, transparent 1px);
+      background-size: 44px 44px;
+      background-position: center top;
+    }
+
+    .blueprint-grid-dense {
+      background-image:
+        linear-gradient(to right, rgba(0, 139, 159, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 139, 159, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .card-surface {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #DCE5EE;
+      box-shadow: 0 4px 16px -6px rgba(8, 27, 46, 0.06);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-surface:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 139, 159, 0.55);
+      box-shadow: 0 16px 32px -12px rgba(8, 27, 46, 0.14), 0 0 0 1px rgba(0, 139, 159, 0.15);
+    }
+
+    .fade-section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fade-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-section {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .card-surface {
+        transition: none;
+      }
+    }
+
+    .nav-link.active {
+      color: #008B9F;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-tealbrand selection:text-white">
+
+  <!-- Sticky Navigation -->
+  <header id="navbar" class="sticky top-0 z-50 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between gap-4">
+        <a href="#hero" class="flex items-center gap-3 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-tealbrand rounded">
+          <img src="logo.png" alt="NUSA — Nusantara Technology Integration" class="h-10 w-24 max-w-full object-contain">
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-5 text-xs font-semibold tracking-wide text-slate-600">
+          <a href="#company" class="nav-link hover:text-tealbrand transition-colors">Company</a>
+          <a href="#direction" class="nav-link hover:text-tealbrand transition-colors">Direction</a>
+          <a href="#solutions" class="nav-link hover:text-tealbrand transition-colors">Solutions</a>
+          <a href="#technology" class="nav-link hover:text-tealbrand transition-colors">Technology</a>
+          <a href="#product" class="nav-link hover:text-tealbrand transition-colors">Product</a>
+          <a href="#market" class="nav-link hover:text-tealbrand transition-colors">Market</a>
+          <a href="#business-model" class="nav-link hover:text-tealbrand transition-colors">Business Model</a>
+          <a href="#team" class="nav-link hover:text-tealbrand transition-colors">Team</a>
+          <a href="#project" class="nav-link hover:text-tealbrand transition-colors">Project</a>
+          <a href="#contact" class="ml-1 inline-flex items-center rounded-md bg-accent px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-accent-hover transition-colors">Contact</a>
+        </nav>
+
+        <!-- Mobile / Tablet Menu Button -->
+        <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu"
+          class="xl:hidden inline-flex items-center justify-center rounded-md border border-slate-300 bg-white p-2 text-navy-900 hover:border-tealbrand hover:text-tealbrand transition-colors">
+          <i data-lucide="menu" class="h-5 w-5" id="menu-icon-open"></i>
+          <i data-lucide="x" class="h-5 w-5 hidden" id="menu-icon-close"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-slate-200 bg-white/95 backdrop-blur-md">
+      <nav aria-label="Mobile navigation" class="mx-auto max-w-7xl grid grid-cols-2 sm:grid-cols-3 gap-2 px-4 py-4 text-sm font-medium text-slate-700">
+        <a href="#company" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100 hover:text-tealbrand">Company</a>
+        <a href="#direction" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100 hover:text-tealbrand">Direction</a>
+        <a href="#solutions" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100 hover:text-tealbrand">Solutions</a>
+        <a href="#technology" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100 hover:text-tealbrand">Technology</a>
+        <a href="#product" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100 hover:text-tealbrand">Product</a>
+        <a href="#market" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100 hover:text-tealbrand">Market</a>
+        <a href="#business-model" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100 hover:text-tealbrand">Business Model</a>
+        <a href="#team" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100 hover:text-tealbrand">Team</a>
+        <a href="#project" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100 hover:text-tealbrand">Project</a>
+        <a href="#contact" class="mobile-nav-link rounded-md bg-accent px-3 py-2 text-center font-semibold text-white hover:bg-accent-hover">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero" class="relative overflow-hidden border-b border-slate-200 py-20 sm:py-28 lg:py-32">
+      <div class="pointer-events-none absolute -top-28 right-0 h-96 w-96 rounded-full bg-tealbrand/10 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-accent/10 blur-3xl" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl">
+          <div class="inline-flex items-center gap-2 rounded-full border border-accent/35 bg-accent/10 px-3.5 py-1.5 text-xs font-bold tracking-[0.16em] text-accent-hover uppercase">
+            <span class="h-2 w-2 rounded-full bg-accent animate-pulse" aria-hidden="true"></span>
+            INDUSTRIAL IoT &amp; MONITORING
+          </div>
+
+          <div class="mt-7">
+            <img src="logo.png" alt="NUSA — Nusantara Technology Integration" class="block h-auto w-72 max-w-full object-contain sm:w-96">
+          </div>
+
+          <p class="mt-8 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-navy-800 leading-snug">
+            Connecting physical assets with actionable data.
+          </p>
+
+          <p class="mt-4 font-mono text-sm sm:text-base text-slate-600 tracking-wide">
+            Connect. Monitor. Understand. Improve.
+          </p>
+
+          <div class="mt-10 flex flex-wrap items-center gap-4">
+            <a href="#solutions" class="inline-flex items-center gap-2 rounded-lg bg-tealbrand px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-tealbrand/20 hover:bg-tealbrand-dark transition-colors">
+              Explore Solutions
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 rounded-lg border border-accent/50 bg-white px-6 py-3.5 text-sm font-bold text-accent-hover shadow-sm hover:bg-accent hover:text-white transition-colors">
+              Contact Us
+              <i data-lucide="mail" class="h-4 w-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 — COMPANY -->
+    <section id="company" class="fade-section py-20 sm:py-24 border-b border-slate-200">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-bold tracking-[0.2em] text-tealbrand uppercase">01 — COMPANY</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-navy-900">
+            Technology built for connected operations.
+          </h2>
+          <p class="mt-5 text-base sm:text-lg leading-relaxed text-slate-600">
+            Nusantara Technology Integration is an Indonesia-rooted technology company focused on IoT, monitoring, and practical digitalization.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="card-surface rounded-xl p-7">
+            <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-tealbrand/10 border border-tealbrand/25 text-tealbrand">
+              <i data-lucide="cpu" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-5 text-lg font-bold text-navy-900">Who We Are</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              An engineering-led technology company developing connected solutions for industrial machines, equipment, energy, facilities, and assets.
+            </p>
+          </article>
+
+          <article class="card-surface rounded-xl p-7">
+            <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-tealbrand/10 border border-tealbrand/25 text-tealbrand">
+              <i data-lucide="activity" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-5 text-lg font-bold text-navy-900">What We Focus On</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              IoT sensing, edge devices, connectivity, data acquisition, dashboards, monitoring, analytics, and system integration.
+            </p>
+          </article>
+
+          <article class="card-surface rounded-xl p-7">
+            <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-accent/10 border border-accent/30 text-accent-hover">
+              <i data-lucide="layers" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-5 text-lg font-bold text-navy-900">Our Approach</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              Start with real operational challenges, build measurable solutions, validate them in the field, then scale across multiple assets or locations.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 — DIRECTION -->
+    <section id="direction" class="fade-section py-20 sm:py-24 border-b border-slate-200">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-bold tracking-[0.2em] text-tealbrand uppercase">02 — DIRECTION</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-navy-900">
+            Vision, Mission &amp; Values
+          </h2>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Vision -->
+          <div class="lg:col-span-5 card-surface rounded-xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-tealbrand">
+                <i data-lucide="compass" class="h-4 w-4"></i>
+                Vision
+              </div>
+              <p class="mt-4 text-lg sm:text-xl font-semibold leading-relaxed text-navy-900">
+                To become a trusted technology partner from Indonesia for connected, monitored, and data-driven operations in regional and international markets.
+              </p>
+            </div>
+            <div class="mt-8 border-t border-slate-200 pt-5">
+              <p class="font-mono text-xs uppercase tracking-widest text-slate-500">Core Values</p>
+              <div class="mt-3 flex flex-wrap gap-2.5">
+                <span class="inline-flex items-center gap-1.5 rounded-md border border-tealbrand/30 bg-tealbrand/10 px-3 py-1.5 text-xs font-semibold text-tealbrand-dark">
+                  <i data-lucide="shield-check" class="h-3.5 w-3.5"></i> Reliability
+                </span>
+                <span class="inline-flex items-center gap-1.5 rounded-md border border-tealbrand/30 bg-tealbrand/10 px-3 py-1.5 text-xs font-semibold text-tealbrand-dark">
+                  <i data-lucide="wrench" class="h-3.5 w-3.5"></i> Practicality
+                </span>
+                <span class="inline-flex items-center gap-1.5 rounded-md border border-accent/35 bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent-hover">
+                  <i data-lucide="hard-hat" class="h-3.5 w-3.5"></i> Safety
+                </span>
+                <span class="inline-flex items-center gap-1.5 rounded-md border border-tealbrand/30 bg-tealbrand/10 px-3 py-1.5 text-xs font-semibold text-tealbrand-dark">
+                  <i data-lucide="bar-chart-3" class="h-3.5 w-3.5"></i> Data-Driven
+                </span>
+                <span class="inline-flex items-center gap-1.5 rounded-md border border-accent/35 bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent-hover">
+                  <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i> Continuous Improvement
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mission -->
+          <div class="lg:col-span-7 card-surface rounded-xl p-7">
+            <div class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-tealbrand">
+              <i data-lucide="target" class="h-4 w-4"></i>
+              Mission
+            </div>
+            <ul class="mt-5 space-y-4">
+              <li class="flex items-start gap-3.5">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-tealbrand/15 text-xs font-mono font-bold text-tealbrand-dark">1</span>
+                <span class="text-sm sm:text-base text-slate-700 leading-relaxed">Make operational data easier to capture and understand.</span>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-tealbrand/15 text-xs font-mono font-bold text-tealbrand-dark">2</span>
+                <span class="text-sm sm:text-base text-slate-700 leading-relaxed">Build practical IoT and monitoring solutions.</span>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-tealbrand/15 text-xs font-mono font-bold text-tealbrand-dark">3</span>
+                <span class="text-sm sm:text-base text-slate-700 leading-relaxed">Improve reliability, efficiency, and visibility.</span>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-tealbrand/15 text-xs font-mono font-bold text-tealbrand-dark">4</span>
+                <span class="text-sm sm:text-base text-slate-700 leading-relaxed">Integrate hardware, software, and engineering.</span>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/15 text-xs font-mono font-bold text-accent-hover">5</span>
+                <span class="text-sm sm:text-base text-slate-700 leading-relaxed">Develop solutions that scale from prototype to deployment.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 — SOLUTION PORTFOLIO -->
+    <section id="solutions" class="fade-section py-20 sm:py-24 border-b border-slate-200">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-bold tracking-[0.2em] text-tealbrand uppercase">03 — SOLUTION PORTFOLIO</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-navy-900">
+            One company. Multiple IoT possibilities.
+          </h2>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="card-surface rounded-xl p-6">
+            <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-tealbrand/10 border border-tealbrand/25 text-tealbrand">
+              <i data-lucide="cog" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-navy-900">Asset</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Monitor the condition and status of machines and equipment.</p>
+          </article>
+
+          <article class="card-surface rounded-xl p-6">
+            <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-accent/10 border border-accent/30 text-accent-hover">
+              <i data-lucide="zap" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-navy-900">Energy</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Electricity, consumption, efficiency, and power visibility.</p>
+          </article>
+
+          <article class="card-surface rounded-xl p-6">
+            <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-tealbrand/10 border border-tealbrand/25 text-tealbrand">
+              <i data-lucide="thermometer" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-navy-900">Environment</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Temperature, humidity, air quality, and facility parameters.</p>
+          </article>
+
+          <article class="card-surface rounded-xl p-6">
+            <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-tealbrand/10 border border-tealbrand/25 text-tealbrand">
+              <i data-lucide="workflow" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-navy-900">Process</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Operational data acquisition and production monitoring.</p>
+          </article>
+
+          <article class="card-surface rounded-xl p-6">
+            <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-tealbrand/10 border border-tealbrand/25 text-tealbrand">
+              <i data-lucide="layout-dashboard" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-navy-900">Platform</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Dashboards, alerts, reporting, APIs, and data services.</p>
+          </article>
+
+          <article class="card-surface rounded-xl p-6">
+            <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-accent/10 border border-accent/30 text-accent-hover">
+              <i data-lucide="sliders-horizontal" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-navy-900">Custom IoT</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Hardware–software integration tailored to specific requirements.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 — TECHNOLOGY -->
+    <section id="technology" class="fade-section py-20 sm:py-24 border-b border-slate-200">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-bold tracking-[0.2em] text-tealbrand uppercase">04 — TECHNOLOGY</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-navy-900">
+            From physical signals to useful decisions.
+          </h2>
+        </div>
+
+        <!-- 6-Step Horizontal Flow -->
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+          <div class="card-surface rounded-xl p-5 relative">
+            <span class="font-mono text-[11px] font-bold text-tealbrand">STEP 01</span>
+            <h3 class="mt-2 text-base font-bold text-navy-900">Sense</h3>
+            <p class="mt-1 text-xs text-slate-600">sensors &amp; meters</p>
+          </div>
+          <div class="card-surface rounded-xl p-5 relative">
+            <span class="font-mono text-[11px] font-bold text-tealbrand">STEP 02</span>
+            <h3 class="mt-2 text-base font-bold text-navy-900">Edge</h3>
+            <p class="mt-1 text-xs text-slate-600">microcontroller / gateway</p>
+          </div>
+          <div class="card-surface rounded-xl p-5 relative">
+            <span class="font-mono text-[11px] font-bold text-tealbrand">STEP 03</span>
+            <h3 class="mt-2 text-base font-bold text-navy-900">Connect</h3>
+            <p class="mt-1 text-xs text-slate-600">Wi-Fi / industrial network</p>
+          </div>
+          <div class="card-surface rounded-xl p-5 relative">
+            <span class="font-mono text-[11px] font-bold text-tealbrand">STEP 04</span>
+            <h3 class="mt-2 text-base font-bold text-navy-900">Data</h3>
+            <p class="mt-1 text-xs text-slate-600">database &amp; processing</p>
+          </div>
+          <div class="card-surface rounded-xl p-5 relative">
+            <span class="font-mono text-[11px] font-bold text-tealbrand">STEP 05</span>
+            <h3 class="mt-2 text-base font-bold text-navy-900">Monitor</h3>
+            <p class="mt-1 text-xs text-slate-600">dashboard &amp; alerts</p>
+          </div>
+          <div class="card-surface rounded-xl p-5 relative border-accent/50">
+            <span class="font-mono text-[11px] font-bold text-accent-hover">STEP 06</span>
+            <h3 class="mt-2 text-base font-bold text-navy-900">Improve</h3>
+            <p class="mt-1 text-xs text-slate-600">analysis &amp; action</p>
+          </div>
+        </div>
+
+        <!-- Design Principle Box -->
+        <div class="mt-8 rounded-xl border border-tealbrand/35 bg-white/95 p-6 sm:p-7 shadow-sm">
+          <p class="font-mono text-xs font-bold uppercase tracking-[0.18em] text-accent-hover">Design Principle</p>
+          <p class="mt-2 text-base sm:text-lg font-semibold text-navy-900">
+            Capture the right data &rarr; make it visible &rarr; detect change &rarr; support a better operational decision.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — EXAMPLE PRODUCT: SMART MOTOR MONITORING -->
+    <section id="product" class="fade-section py-20 sm:py-24 border-b border-slate-200">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-bold tracking-[0.2em] text-tealbrand uppercase">05 — EXAMPLE PRODUCT</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-navy-900">
+            Smart Motor Monitoring
+          </h2>
+          <p class="mt-5 text-base sm:text-lg leading-relaxed text-slate-600">
+            A connected monitoring solution for electric motors that collects condition and energy parameters, sends data to a server, and displays it on a web dashboard.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="card-surface rounded-xl p-7">
+            <div class="flex items-center gap-2.5 text-tealbrand">
+              <i data-lucide="gauge" class="h-5 w-5"></i>
+              <h3 class="text-lg font-bold text-navy-900">Monitored Data</h3>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              <span class="rounded-md border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium text-navy-800">Temperature</span>
+              <span class="rounded-md border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium text-navy-800">Vibration</span>
+              <span class="rounded-md border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium text-navy-800">RPM</span>
+              <span class="rounded-md border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium text-navy-800">Voltage / Current</span>
+              <span class="rounded-md border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium text-navy-800">Power / Energy</span>
+              <span class="rounded-md border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium text-navy-800">Power Factor</span>
+              <span class="rounded-md border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium text-navy-800">Historical Trends</span>
+            </div>
+          </div>
+
+          <div class="card-surface rounded-xl p-7">
+            <div class="flex items-center gap-2.5 text-accent-hover">
+              <i data-lucide="check-circle-2" class="h-5 w-5"></i>
+              <h3 class="text-lg font-bold text-navy-900">Value</h3>
+            </div>
+            <ul class="mt-5 space-y-3 text-sm sm:text-base text-slate-700">
+              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-tealbrand"></span> Earlier detection of abnormal conditions</li>
+              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-tealbrand"></span> Maintenance support</li>
+              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-tealbrand"></span> Energy visibility</li>
+              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-tealbrand"></span> Centralized monitoring</li>
+              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span> Expandable across multiple assets</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="mt-6 font-mono text-xs text-slate-500 italic">
+          "This is one product example — not the definition of the company."
+        </p>
+      </div>
+    </section>
+
+    <!-- 06 — MARKET -->
+    <section id="market" class="fade-section py-20 sm:py-24 border-b border-slate-200">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-bold tracking-[0.2em] text-tealbrand uppercase">06 — MARKET</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-navy-900">
+            Designed for organizations that need visibility.
+          </h2>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="card-surface rounded-xl p-6">
+            <i data-lucide="factory" class="h-6 w-6 text-tealbrand"></i>
+            <h3 class="mt-4 text-lg font-bold text-navy-900">Manufacturing</h3>
+            <p class="mt-2 text-sm text-slate-600">Machines, production lines, utilities.</p>
+          </article>
+
+          <article class="card-surface rounded-xl p-6">
+            <i data-lucide="car" class="h-6 w-6 text-tealbrand"></i>
+            <h3 class="mt-4 text-lg font-bold text-navy-900">Automotive</h3>
+            <p class="mt-2 text-sm text-slate-600">Equipment, facilities, energy.</p>
+          </article>
+
+          <article class="card-surface rounded-xl p-6">
+            <i data-lucide="utensils" class="h-6 w-6 text-tealbrand"></i>
+            <h3 class="mt-4 text-lg font-bold text-navy-900">Food &amp; Beverage</h3>
+            <p class="mt-2 text-sm text-slate-600">Process equipment and environment.</p>
+          </article>
+
+          <article class="card-surface rounded-xl p-6">
+            <i data-lucide="building-2" class="h-6 w-6 text-tealbrand"></i>
+            <h3 class="mt-4 text-lg font-bold text-navy-900">Building / Facility</h3>
+            <p class="mt-2 text-sm text-slate-600">HVAC, electrical systems, and utilities.</p>
+          </article>
+
+          <article class="card-surface rounded-xl p-6">
+            <i data-lucide="truck" class="h-6 w-6 text-tealbrand"></i>
+            <h3 class="mt-4 text-lg font-bold text-navy-900">Logistics</h3>
+            <p class="mt-2 text-sm text-slate-600">Assets, equipment, and operational status.</p>
+          </article>
+
+          <article class="card-surface rounded-xl p-6">
+            <i data-lucide="boxes" class="h-6 w-6 text-accent-hover"></i>
+            <h3 class="mt-4 text-lg font-bold text-navy-900">Small–Medium Industry</h3>
+            <p class="mt-2 text-sm text-slate-600">Affordable monitoring and digitalization.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 — BUSINESS MODEL -->
+    <section id="business-model" class="fade-section py-20 sm:py-24 border-b border-slate-200">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-bold tracking-[0.2em] text-tealbrand uppercase">07 — BUSINESS MODEL</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-navy-900">
+            Technology delivered as a complete solution.
+          </h2>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="card-surface rounded-xl p-6">
+            <span class="font-mono text-xs font-bold text-tealbrand">01</span>
+            <h3 class="mt-2 text-lg font-bold text-navy-900">Hardware</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">IoT devices, sensors, meters, gateways, and enclosures.</p>
+          </article>
+
+          <article class="card-surface rounded-xl p-6">
+            <span class="font-mono text-xs font-bold text-tealbrand">02</span>
+            <h3 class="mt-2 text-lg font-bold text-navy-900">Engineering</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Installation, integration, commissioning, and calibration.</p>
+          </article>
+
+          <article class="card-surface rounded-xl p-6">
+            <span class="font-mono text-xs font-bold text-tealbrand">03</span>
+            <h3 class="mt-2 text-lg font-bold text-navy-900">Software</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Dashboards, databases, APIs, alerts, and reporting.</p>
+          </article>
+
+          <article class="card-surface rounded-xl p-6">
+            <span class="font-mono text-xs font-bold text-accent-hover">04</span>
+            <h3 class="mt-2 text-lg font-bold text-navy-900">Service</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Support, maintenance, development, and customization.</p>
+          </article>
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center gap-3">
+          <span class="font-mono text-xs uppercase tracking-widest text-slate-500 mr-2">Commercial Model:</span>
+          <span class="rounded-full border border-tealbrand/35 bg-tealbrand/10 px-4 py-1.5 text-xs font-semibold text-tealbrand-dark">Project-based</span>
+          <span class="rounded-full border border-tealbrand/35 bg-tealbrand/10 px-4 py-1.5 text-xs font-semibold text-tealbrand-dark">Product package</span>
+          <span class="rounded-full border border-accent/35 bg-accent/10 px-4 py-1.5 text-xs font-semibold text-accent-hover">Subscription / monitoring</span>
+          <span class="rounded-full border border-tealbrand/35 bg-tealbrand/10 px-4 py-1.5 text-xs font-semibold text-tealbrand-dark">Custom integration</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 — ORGANIZATION -->
+    <section id="team" class="fade-section py-20 sm:py-24 border-b border-slate-200">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-bold tracking-[0.2em] text-tealbrand uppercase">08 — ORGANIZATION</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-navy-900">
+            Lean structure, clear accountability.
+          </h2>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- CEO -->
+          <article class="card-surface rounded-xl p-6 flex items-center gap-5 border-accent/45">
+            <div class="h-16 w-16 shrink-0 rounded-xl border border-slate-200 bg-slate-100 flex items-center justify-center overflow-hidden" role="img" aria-label="Photo placeholder for Rizky Aditya S">
+              <svg viewBox="0 0 64 64" class="h-12 w-12 text-slate-500" fill="none" aria-hidden="true">
+                <circle cx="32" cy="24" r="10" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M14 54c0-9.941 8.059-18 18-18s18 8.059 18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-accent-hover">CEO</span>
+              <h3 class="mt-0.5 text-lg font-bold text-navy-900">Rizky Aditya S</h3>
+              <p class="mt-1 text-xs text-slate-600">Direction • Strategy • Leadership</p>
+            </div>
+          </article>
+
+          <!-- Secretary -->
+          <article class="card-surface rounded-xl p-6 flex items-center gap-5">
+            <div class="h-16 w-16 shrink-0 rounded-xl border border-slate-200 bg-slate-100 flex items-center justify-center overflow-hidden" role="img" aria-label="Photo placeholder for Ricsen">
+              <svg viewBox="0 0 64 64" class="h-12 w-12 text-slate-500" fill="none" aria-hidden="true">
+                <circle cx="32" cy="24" r="10" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M14 54c0-9.941 8.059-18 18-18s18 8.059 18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-tealbrand">Secretary</span>
+              <h3 class="mt-0.5 text-lg font-bold text-navy-900">Ricsen</h3>
+              <p class="mt-1 text-xs text-slate-600">Administration • Documentation</p>
+            </div>
+          </article>
+
+          <!-- Marketing -->
+          <article class="card-surface rounded-xl p-6 flex items-center gap-5">
+            <div class="h-16 w-16 shrink-0 rounded-xl border border-slate-200 bg-slate-100 flex items-center justify-center overflow-hidden" role="img" aria-label="Photo placeholder for Naval">
+              <svg viewBox="0 0 64 64" class="h-12 w-12 text-slate-500" fill="none" aria-hidden="true">
+                <circle cx="32" cy="24" r="10" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M14 54c0-9.941 8.059-18 18-18s18 8.059 18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-tealbrand">Marketing</span>
+              <h3 class="mt-0.5 text-lg font-bold text-navy-900">Naval</h3>
+              <p class="mt-1 text-xs text-slate-600">Brand • Market • Customers</p>
+            </div>
+          </article>
+
+          <!-- Accounting -->
+          <article class="card-surface rounded-xl p-6 flex items-center gap-5">
+            <div class="h-16 w-16 shrink-0 rounded-xl border border-slate-200 bg-slate-100 flex items-center justify-center overflow-hidden" role="img" aria-label="Photo placeholder for Adit">
+              <svg viewBox="0 0 64 64" class="h-12 w-12 text-slate-500" fill="none" aria-hidden="true">
+                <circle cx="32" cy="24" r="10" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M14 54c0-9.941 8.059-18 18-18s18 8.059 18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-tealbrand">Accounting</span>
+              <h3 class="mt-0.5 text-lg font-bold text-navy-900">Adit</h3>
+              <p class="mt-1 text-xs text-slate-600">Finance • Budget • Control</p>
+            </div>
+          </article>
+
+          <!-- Engineering -->
+          <article class="card-surface rounded-xl p-6 flex items-center gap-5">
+            <div class="h-16 w-16 shrink-0 rounded-xl border border-slate-200 bg-slate-100 flex items-center justify-center overflow-hidden" role="img" aria-label="Photo placeholder for Engineering team members Fatih and Afgan">
+              <svg viewBox="0 0 64 64" class="h-12 w-12 text-slate-500" fill="none" aria-hidden="true">
+                <circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="2.2"/>
+                <circle cx="42" cy="26" r="7" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M10 52c0-7.732 6.268-14 14-14s14 6.268 14 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M36 52c0-6.075 4.925-11 11-11 4.1 0 7.677 2.24 9.57 5.56" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-tealbrand">Engineering</span>
+              <h3 class="mt-0.5 text-lg font-bold text-navy-900">Fatih &amp; Afgan</h3>
+              <p class="mt-1 text-xs text-slate-600">R&amp;D • IoT • Product</p>
+            </div>
+          </article>
+
+          <!-- Quality -->
+          <article class="card-surface rounded-xl p-6 flex items-center gap-5">
+            <div class="h-16 w-16 shrink-0 rounded-xl border border-slate-200 bg-slate-100 flex items-center justify-center overflow-hidden" role="img" aria-label="Photo placeholder for Nabeel">
+              <svg viewBox="0 0 64 64" class="h-12 w-12 text-slate-500" fill="none" aria-hidden="true">
+                <circle cx="32" cy="24" r="10" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M14 54c0-9.941 8.059-18 18-18s18 8.059 18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-tealbrand">Quality</span>
+              <h3 class="mt-0.5 text-lg font-bold text-navy-900">Nabeel</h3>
+              <p class="mt-1 text-xs text-slate-600">QA • Testing • Standards</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 — PROJECT HIGHLIGHT: IoT MOTOR MONITORING -->
+    <section id="project" class="fade-section py-20 sm:py-24 border-b border-slate-200">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-bold tracking-[0.2em] text-tealbrand uppercase">09 — PROJECT HIGHLIGHT</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-navy-900">
+            IoT Motor Monitoring
+          </h2>
+          <p class="mt-2 text-base font-semibold text-accent-hover">
+            Predictive Maintenance &amp; Energy Monitoring
+          </p>
+        </div>
+
+        <!-- Components & Data Flow -->
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-5 card-surface rounded-xl p-7">
+            <h3 class="text-lg font-bold text-navy-900 flex items-center gap-2">
+              <i data-lucide="circuit-board" class="h-5 w-5 text-tealbrand"></i>
+              Components
+            </h3>
+            <ul class="mt-4 space-y-2.5 font-mono text-sm text-navy-800">
+              <li class="flex items-center justify-between border-b border-slate-200 pb-2">
+                <span>ESP32-S3</span>
+                <span class="text-xs text-slate-500">Microcontroller</span>
+              </li>
+              <li class="flex items-center justify-between border-b border-slate-200 pb-2">
+                <span>PZEM-004T</span>
+                <span class="text-xs text-slate-500">Energy</span>
+              </li>
+              <li class="flex items-center justify-between border-b border-slate-200 pb-2">
+                <span>DS18B20</span>
+                <span class="text-xs text-slate-500">Temperature</span>
+              </li>
+              <li class="flex items-center justify-between border-b border-slate-200 pb-2">
+                <span>ADXL345</span>
+                <span class="text-xs text-slate-500">Vibration</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <span>KY-003</span>
+                <span class="text-xs text-slate-500">RPM</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <!-- Data Flow -->
+            <div class="card-surface rounded-xl p-7">
+              <h3 class="text-lg font-bold text-navy-900 flex items-center gap-2">
+                <i data-lucide="git-branch" class="h-5 w-5 text-tealbrand"></i>
+                Data Flow
+              </h3>
+              <div class="mt-4 flex flex-wrap items-center gap-2.5 font-mono text-xs sm:text-sm">
+                <span class="rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-navy-800">Sensor &amp; PZEM</span>
+                <span class="text-tealbrand font-bold">&rarr;</span>
+                <span class="rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-navy-800">ESP32-S3</span>
+                <span class="text-tealbrand font-bold">&rarr;</span>
+                <span class="rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-navy-800">Wi-Fi / API</span>
+                <span class="text-tealbrand font-bold">&rarr;</span>
+                <span class="rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-navy-800">PostgreSQL</span>
+                <span class="text-tealbrand font-bold">&rarr;</span>
+                <span class="rounded-md border border-accent/45 bg-accent/10 px-3 py-2 font-semibold text-accent-hover">Web Dashboard</span>
+              </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="card-surface rounded-xl p-7">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-lg font-bold text-navy-900 flex items-center gap-2">
+                  <i data-lucide="calendar-range" class="h-5 w-5 text-tealbrand"></i>
+                  Timeline
+                </h3>
+                <span class="font-mono text-xs font-bold text-accent-hover">October 11–31, 2026</span>
+              </div>
+              <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                  <p class="font-mono text-xs font-semibold text-tealbrand">Phase 1 (Oct 11–17)</p>
+                  <p class="mt-1 text-sm font-semibold text-navy-900">Research &amp; Schematic</p>
+                </div>
+                <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                  <p class="font-mono text-xs font-semibold text-tealbrand">Phase 2 (Oct 18–24)</p>
+                  <p class="mt-1 text-sm font-semibold text-navy-900">Procurement &amp; Assembly</p>
+                </div>
+                <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                  <p class="font-mono text-xs font-semibold text-accent-hover">Phase 3 (Oct 25–31)</p>
+                  <p class="mt-1 text-sm font-semibold text-navy-900">Trial &amp; Evaluation</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trial Success Criteria & Dashboard Preview Area -->
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-5 card-surface rounded-xl p-7">
+            <h3 class="text-lg font-bold text-navy-900 flex items-center gap-2">
+              <i data-lucide="clipboard-check" class="h-5 w-5 text-tealbrand"></i>
+              Trial Success Criteria
+            </h3>
+            <ul class="mt-4 space-y-3 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="h-4 w-4 text-tealbrand shrink-0 mt-0.5"></i>
+                <span>Consistent sensor readings</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="h-4 w-4 text-tealbrand shrink-0 mt-0.5"></i>
+                <span>Electrical parameters are readable</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="h-4 w-4 text-tealbrand shrink-0 mt-0.5"></i>
+                <span>Stable RPM</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="h-4 w-4 text-tealbrand shrink-0 mt-0.5"></i>
+                <span>Data is sent over Wi-Fi to the API</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="h-4 w-4 text-tealbrand shrink-0 mt-0.5"></i>
+                <span>Data is stored in PostgreSQL and displayed on the dashboard with a timestamp</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="h-4 w-4 text-accent-hover shrink-0 mt-0.5"></i>
+                <span>Evaluation and corrective actions are documented</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Monitoring Dashboard Preview Area -->
+          <div class="lg:col-span-7 card-surface rounded-xl p-7 flex flex-col">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+              <h3 class="text-lg font-bold text-navy-900 flex items-center gap-2">
+                <i data-lucide="monitor" class="h-5 w-5 text-tealbrand"></i>
+                Monitoring Dashboard Preview
+              </h3>
+              <img src="logo.png" alt="NUSA — Nusantara Technology Integration" class="h-8 w-20 rounded bg-white px-1.5 object-contain">
+            </div>
+            <figure class="mt-5 overflow-hidden rounded-lg border border-slate-200 bg-navy-950">
+              <img src="prev.png" alt="Motor monitoring dashboard preview showing asset status, electrical parameters, temperature, vibration, RPM, and trend charts" class="block h-auto w-full object-contain">
+              <figcaption class="bg-white px-4 py-3 text-xs font-medium text-slate-600">
+                Monitoring Dashboard Preview
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 — CTA & CONTACT -->
+    <section id="contact" class="fade-section py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-5">
+            <p class="font-mono text-xs font-bold tracking-[0.2em] text-tealbrand uppercase">10 — CONTACT</p>
+            <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-navy-900 leading-tight">
+              SMART TECHNOLOGY. CONNECTED OPERATIONS.
+            </h2>
+            <p class="mt-4 text-base text-slate-600 leading-relaxed">
+              Contact our team to discuss IoT solutions, operational monitoring, or system integration for your industry needs.
+            </p>
+            <div class="mt-8">
+              <a href="#contact-form" class="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-accent/20 hover:bg-accent-hover transition-colors">
+                Contact Us
+                <i data-lucide="send" class="h-4 w-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 card-surface rounded-xl p-7 sm:p-8">
+            <form id="contact-form" class="space-y-5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">Name</label>
+                  <input id="name" name="name" type="text" required placeholder="Your full name"
+                    class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-navy-900 placeholder-slate-400 focus:border-tealbrand focus:outline-none focus:ring-1 focus:ring-tealbrand">
+                </div>
+                <div>
+                  <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">Email</label>
+                  <input id="email" name="email" type="email" required placeholder="name@company.com"
+                    class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-navy-900 placeholder-slate-400 focus:border-tealbrand focus:outline-none focus:ring-1 focus:ring-tealbrand">
+                </div>
+              </div>
+
+              <div>
+                <label for="company-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">Company</label>
+                <input id="company-name" name="company" type="text" placeholder="Company / organization name"
+                  class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-navy-900 placeholder-slate-400 focus:border-tealbrand focus:outline-none focus:ring-1 focus:ring-tealbrand">
+              </div>
+
+              <div>
+                <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">Message</label>
+                <textarea id="message" name="message" rows="4" required placeholder="Tell us about your monitoring or IoT integration needs..."
+                  class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-navy-900 placeholder-slate-400 focus:border-tealbrand focus:outline-none focus:ring-1 focus:ring-tealbrand"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <button type="submit" class="inline-flex items-center gap-2 rounded-lg bg-tealbrand px-6 py-3 text-sm font-bold text-white hover:bg-tealbrand-dark transition-colors">
+                  Send Message
+                  <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                </button>
+                <p id="form-feedback" class="hidden text-sm font-medium" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-navy-900 py-8 text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <p class="font-mono text-xs sm:text-sm font-semibold tracking-wider text-slate-200">
+        NUSANTARA TECHNOLOGY INTEGRATION | IoT &bull; Monitoring &bull; Industrial Technology
+      </p>
+      <a href="#hero" class="text-xs font-semibold text-accent hover:underline">Back to top</a>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      // Mobile menu toggle
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', !isHidden);
+          menuToggle.setAttribute('aria-expanded', String(isHidden));
+          if (iconOpen && iconClose) {
+            iconOpen.classList.toggle('hidden', isHidden);
+            iconClose.classList.toggle('hidden', !isHidden);
+          }
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            if (iconOpen && iconClose) {
+              iconOpen.classList.remove('hidden');
+              iconClose.classList.add('hidden');
+            }
+          });
+        });
+      }
+
+      // Fade-in on scroll via IntersectionObserver
+      const fadeSections = document.querySelectorAll('.fade-section');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        fadeSections.forEach((section) => observer.observe(section));
+      } else {
+        fadeSections.forEach((section) => section.classList.add('is-visible'));
+      }
+
+      // Active nav link highlight on scroll
+      const navLinks = document.querySelectorAll('.nav-link');
+      const trackedSections = Array.from(document.querySelectorAll('main section[id]'));
+      window.addEventListener('scroll', () => {
+        const scrollPos = window.scrollY + 110;
+        let currentId = '';
+        trackedSections.forEach((sec) => {
+          if (scrollPos >= sec.offsetTop) {
+            currentId = sec.id;
+          }
+        });
+        navLinks.forEach((link) => {
+          const hrefId = link.getAttribute('href').replace('#', '');
+          link.classList.toggle('active', hrefId === currentId);
+        });
+      }, { passive: true });
+
+      // Contact form handling
+      const contactForm = document.getElementById('contact-form');
+      const formFeedback = document.getElementById('form-feedback');
+      if (contactForm && formFeedback) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameInput = document.getElementById('name');
+          const emailInput = document.getElementById('email');
+          const messageInput = document.getElementById('message');
+
+          const nameVal = nameInput ? nameInput.value.trim() : '';
+          const emailVal = emailInput ? emailInput.value.trim() : '';
+          const msgVal = messageInput ? messageInput.value.trim() : '';
+
+          formFeedback.classList.remove('hidden', 'text-rose-600', 'text-emerald-600');
+
+          if (!nameVal || !emailVal || !msgVal || !emailVal.includes('@')) {
+            formFeedback.textContent = 'Please provide your name, a valid email address, and a message.';
+            formFeedback.classList.add('text-rose-600');
+            return;
+          }
+
+          formFeedback.textContent = `Thank you, ${nameVal}. Your message has been recorded.`;
+          formFeedback.classList.add('text-emerald-600');
+          contactForm.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
